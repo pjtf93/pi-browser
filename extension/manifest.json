@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Pi Browser",
+  "version": "0.1.0",
+  "description": "Lets the Pi coding agent on this computer use your Chrome tabs.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnuNjtlNglFOU4yIaJCb0kKir692xRa30Ez+FVpJwkDfJHecv7fmmu3FDV6TbXv4Q2m65Lpl/mkasxoMXoriHw7GNMrSEZ7O9BGBk3oD1EUIcRlG2PVXngBuFnci4S0hP5nbWJlxDV8Dx0GJYTJqVi3JWhChkWG/SeOkcuZzJFvreJNheJwg8tInexpIpqax/mTMQui/yULsUIU8FOO2nR+z4WBSyVLKk1AzADTCjYptv6RURm8nZhVq6mPN/FDB+B3emzoZa36WaoiB4+l9mU81C2FUp0rUQzrwCKW4oYhjwZKZdyOGEEqDTGs/yYx2aIp7OrHKh6Cf6AHcuReQT3wIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "nativeMessaging",
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Pi Browser",
+    "default_popup": "popup.html"
+  }
+}

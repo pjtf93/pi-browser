@@ -1,0 +1,26 @@
+{
+  "name": "pi-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Let Pi drive your real Chrome: MV3 extension + native-messaging host + Pi extension.",
+  "keywords": [
+    "pi-package"
+  ],
+  "scripts": {
+    "setup": "node scripts/install.mjs install",
+    "doctor": "node scripts/install.mjs check",
+    "test": "node --test test/host.test.mjs",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "pi": {
+    "extensions": [
+      "./pi/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  }
+}

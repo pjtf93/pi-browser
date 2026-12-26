@@ -1,0 +1,120 @@
+:root {
+  --ink: #1d1a16;
+  --paper: #f4ede1;
+  --rule: #cdbfa8;
+  --accent: #d9730d;
+  --muted: #7a6f60;
+  --ok: #2f6b3a;
+  --bad: #a3231c;
+  font: 13px/1.45 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+body {
+  width: 340px;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper) repeating-linear-gradient(0deg, transparent 0 23px, rgb(0 0 0 / 4%) 23px 24px);
+}
+header {
+  padding: 14px 16px 10px;
+  border-bottom: 2px solid var(--ink);
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+h1 span {
+  font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.status {
+  margin: 8px 0 0;
+  font: 11px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+}
+.status.ok::before,
+.status.bad::before {
+  content: "● ";
+}
+.status.ok::before {
+  color: var(--ok);
+}
+.status.bad {
+  color: var(--bad);
+}
+main {
+  max-height: 320px;
+  overflow: auto;
+  padding: 4px 16px 8px;
+}
+section {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+h2 button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font: 10px ui-monospace, Menlo, monospace;
+  text-decoration: underline;
+  cursor: pointer;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+li.live::before {
+  content: "▸ ";
+  color: var(--accent);
+}
+.empty {
+  color: var(--muted);
+  font: 10.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+}
+.empty {
+  padding: 14px 0;
+}
+footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  border-top: 2px solid var(--ink);
+}
+button {
+  font: 600 11px ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+footer button {
+  flex: 1;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+footer button.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+footer button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}

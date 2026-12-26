@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head><title>Pi Browser Fixture</title></head>
+  <body>
+    <h1>Fixture</h1>
+    <form onsubmit="event.preventDefault(); document.getElementById('out').textContent = 'hello ' + document.getElementById('name').value + ' / ' + document.getElementById('color').value; console.log('submitted', document.getElementById('name').value);">
+      <label>Name <input id="name" value="old value" /></label>
+      <label>Color <select id="color"><option value="r">Red</option><option value="g">Green</option></select></label>
+      <button type="submit">Greet</button>
+    </form>
+    <p id="out">nothing yet</p>
+    <a href="/second">Second page</a>
+    <button onclick="alert('boo')">Alert</button>
+    <button id="api" onclick="fetch('/api/echo?n=1', { method: 'POST', headers: { 'content-type': 'application/json', 'x-test': 'yes' }, body: JSON.stringify({ hello: 'world' }) }).then((r) => r.json()).then((j) => { document.getElementById('out').textContent = 'api ' + j.ok; })">Call API</button>
+    <button id="ws" onclick="const s = new WebSocket('ws://' + location.host + '/ws'); s.onopen = () => s.send('ping from page'); s.onmessage = (e) => { document.getElementById('out').textContent = 'ws ' + e.data; }">Open socket</button>
+    <iframe id="frame" title="frame" width="200" height="50"></iframe>
+    <script>document.getElementById("frame").src = "http://drift.test:" + location.port + "/frame";</script>
+    <div style="height: 3000px"></div>
+    <button id="far" onclick="document.getElementById('out').textContent = 'far clicked'">Far button</button>
+  </body>
+</html>
